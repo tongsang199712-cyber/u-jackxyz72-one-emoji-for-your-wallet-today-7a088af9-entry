@@ -43,6 +43,7 @@
 ENTRY_LINE = "🩸"
 
 MAX_CHARS = 280
+EXPECTED_CODEPOINT = 0x1FA78  # U+1FA78 DROP OF BLOOD
 
 
 # ---------------------------------------------------------------------------
@@ -87,6 +88,10 @@ def check_single_emoji(text: str) -> None:
     if len(text) != 1:
         raise ValueError(
             f"shape: entry must be exactly one emoji, got {len(text)} characters"
+        )
+    if ord(text) != EXPECTED_CODEPOINT:
+        raise ValueError(
+            "shape: entry must be the bleeding-wallet emoji U+1FA78"
         )
     if text.isalnum() or text.isspace() or text.isascii():
         raise ValueError("shape: entry must be a single emoji, not a letter or symbol")
